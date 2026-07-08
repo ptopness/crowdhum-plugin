@@ -1,12 +1,27 @@
-# CrowdHum plugin
+# CrowdHum for your AI assistant
 
-Run live audience polls from your AI assistant. This is a portable
+**Run live audience polls without leaving the chat.** Design polls from a deck or
+your calendar, launch them with a scan-to-vote QR code, watch votes arrive in real
+time, and get an AI recap. This is a portable
 [Agent Skills](https://code.claude.com/docs/en/skills) + MCP plugin backed by the
-CrowdHum MCP server (`https://mcp.crowdhum.com`). It works in Claude, and the same
-package converts to a **Microsoft 365 Copilot / Cowork** plugin.
+CrowdHum MCP server (`https://mcp.crowdhum.com`).
 
-> Requires a **CrowdHum Pro** account. The MCP server is Pro-gated and
-> authenticates via OAuth on first use — no secrets live in this plugin.
+Works in **Claude Code**, **Claude.ai** (custom connector), the **GitHub Copilot
+CLI**, and any MCP client. The same package also targets **Microsoft 365 Copilot /
+Cowork**.
+
+> Requires a **CrowdHum Pro** account. The MCP server is Pro-gated and authenticates
+> via OAuth on first use. No secrets live in this plugin.
+
+## What you can do
+
+Ask your assistant in plain language:
+
+- "Turn this deck into a 3-question poll set, and give me the QR link to share."
+- "Run a word cloud for my standup: one word for how this sprint felt."
+- "My room code is XKCD. How did people vote, and what's the takeaway?"
+- "Given these live results, what should I poll next?"
+- "Recap the session we just ran: the themes, the splits, and one line for the stage."
 
 ## What's inside
 
@@ -47,14 +62,16 @@ suggest 3 polls", or "given these results, what should I poll next?"
 
 ## Use in Microsoft 365 Copilot / Cowork
 
-The same package converts to an M365 app package. Either run the Microsoft
-conversion script (`Convert-ClaudePluginToMOS3.ps1`, https://aka.ms/copilot-cowork-plugin-conversion-script),
-which reads `.mcp.json` + `skills/` and generates a `manifest.json`, or author a
-manifest directly with an `agentConnectors[]` entry pointing at
-`https://mcp.crowdhum.com`. Package with the M365 Agents Toolkit (`atk package`)
-and sideload/upload. Because the MCP server exposes OAuth discovery metadata
-(`.well-known/oauth-protected-resource`), Cowork can auto-register the OAuth
-client — you can omit the `authorization` block.
+The same skills + `.mcp.json` convert to an M365 app package: run the Microsoft
+conversion script (`Convert-ClaudePluginToMOS3.ps1`,
+https://aka.ms/copilot-cowork-plugin-conversion-script), or author a `manifest.json`
+with an `agentConnectors[]` entry pointing at `https://mcp.crowdhum.com`, then package
+with the M365 Agents Toolkit and upload.
+
+The MCP tools authenticate with OAuth, so the connector needs an OAuth client
+registration in your Microsoft tenant (a Teams Developer Portal "OAuth client
+registration" whose reference ID goes in the manifest's `authorization` block).
+Creating one requires tenant admin permission.
 
 ## The CrowdHum MCP tools these skills use
 
@@ -63,6 +80,13 @@ client — you can omit the `authorization` block.
 `list_visualizations`, `invite_co_owner`.
 
 Visualization modes: `word-cloud`, `column-drift`, `rising-bubbles`, `ranking`, `qa`.
+
+## Links
+
+- Website: https://crowdhum.com
+- Setup guide (all clients): https://mcp.crowdhum.com
+- Privacy: https://crowdhum.com/privacy
+- Support: hello@crowdhum.com
 
 ## License
 
