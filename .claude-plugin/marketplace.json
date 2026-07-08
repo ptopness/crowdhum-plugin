@@ -1,5 +1,8 @@
 {
   "name": "crowdhum-plugin",
+  "metadata": {
+    "description": "CrowdHum live audience polling for your AI assistant. Design polls from a deck or your calendar, run them with a scan-to-vote QR, read results live to pick the next poll, and get an AI recap."
+  },
   "owner": {
     "name": "CrowdHum",
     "url": "https://crowdhum.com"
