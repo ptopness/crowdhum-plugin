@@ -43,6 +43,10 @@
           "mcpServerUrl": "https://mcp.crowdhum.com",
           "mcpToolDescription": {
             "file": "crowdhum-tools.json"
+          },
+          "authorization": {
+            "type": "OAuthPluginVault",
+            "referenceId": "REPLACE_WITH_TEAMS_OAUTH_CLIENT_REGISTRATION_ID"
           }
         }
       }

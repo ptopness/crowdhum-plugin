@@ -15,27 +15,79 @@ cowork-package/
 └── crowdhum-cowork.zip  # the packaged, sideloadable app
 ```
 
-## Auth: Dynamic Client Registration (no secret in the package)
+## Auth: OAuth 2.0 (OAuthPluginVault) — REQUIRED, not DCR
 
-The connector points at `https://mcp.crowdhum.com` with **no `authorization`
-block**. The prod CrowdHum authorization server (Stytch,
-`excessive-bayberry-7488.customers.stytch.com`) advertises a
-`registration_endpoint` (RFC 8414 DCR) and PKCE S256, so Cowork auto-registers
-its own OAuth client. Each user signs in once via the browser consent screen;
-tokens are per-user and Pro-gated server-side. Nothing sensitive lives in the
-manifest.
+**The Cowork quickstart's "omit auth and DCR auto-registers" guidance does NOT
+work for MCP plugins.** Per the authoritative auth doc
+(learn.microsoft.com/microsoft-365/copilot/extensibility/plugin-authentication),
+MCP plugins support only OAuth 2.0 (auth-code), Entra SSO, or None. Omitting the
+`authorization` block = **anonymous (None)** → Cowork never prompts sign-in →
+the connection sits "not active" and every call 401s. (Observed 2026-07-08.)
 
-If DCR is ever disabled, pre-register an OAuth client with the M365 Agents
-Toolkit and add `"authorization": { "type": "OAuthPluginVault", "referenceId": "<id>" }`
-to the connector's `remoteMcpServer`.
+So the manifest MUST carry an `authorization` block with a `referenceId` from a
+registered OAuth client:
+
+```json
+"authorization": { "type": "OAuthPluginVault", "referenceId": "<registration id>" }
+```
+
+`manifest.json` currently has a PLACEHOLDER referenceId
+(`REPLACE_WITH_TEAMS_OAUTH_CLIENT_REGISTRATION_ID`). The shipped zip is NOT
+rebuilt with it — do the two registrations below, drop the real ID in, then
+repackage.
+
+### Step 1 — Stytch (prod tenant): register a static OAuth client
+
+Prod AS: `https://excessive-bayberry-7488.customers.stytch.com`. In the Stytch
+dashboard, create/confirm an OAuth (Connected App) client and:
+- add redirect URI `https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect`
+- copy the **client_id** + **client_secret**
+
+### Step 2 — Teams Developer Portal → OAuth client registration
+
+dev.teams.microsoft.com/tools → **OAuth client registration** → Register client:
+
+| Field | Value |
+|---|---|
+| Base URL | `https://mcp.crowdhum.com` |
+| Restrict usage by org | **Any Microsoft 365 organization** (cross-tenant, for speakers/customers) |
+| Restrict usage by app | Any Teams app (dev), later bind to app id `f84e489b-3725-565d-b488-4669c0b11b3d` |
+| Client ID / secret | from Stytch (step 1) |
+| Authorization endpoint | `https://crowdhum.com/mcp/authorize` |
+| Token endpoint | `https://excessive-bayberry-7488.customers.stytch.com/v1/oauth2/token` |
+| Refresh endpoint | `https://excessive-bayberry-7488.customers.stytch.com/v1/oauth2/token` |
+| Scope | `polls:read polls:write offline_access` |
+| Enable PKCE | **Yes** (Stytch is S256) |
+
+Save → copy the generated **OAuth client registration ID**.
+
+### Step 3 — wire it + repackage
+
+Put the registration ID in `manifest.json` `authorization.referenceId`, then
+repackage (see Rebuild below) and re-upload. First tool call now shows a
+CrowdHum sign-in card; after consent the token lands in the Microsoft Enterprise
+Token Store, per-user + Pro-gated.
+
+### Server-side check
+
+The MCP verifier expects `aud` = the Stytch project id and a `firebase_uid`
+claim. The token Cowork obtains comes from the same Stytch AS the web app uses,
+so no server change is expected.
 
 ## Rebuild
 
-The skills are copied from `../skills`. After changing a skill, refresh + repackage:
+The skills are copied from `../skills`. After changing a skill or the auth
+referenceId, refresh + repackage (include the tool file):
 
 ```powershell
 Copy-Item ..\skills . -Recurse -Force
-Compress-Archive -Path manifest.json, color.png, outline.png, skills -DestinationPath crowdhum-cowork.zip -Force
+Compress-Archive -Path manifest.json, color.png, outline.png, crowdhum-tools.json, skills -DestinationPath crowdhum-cowork.zip -Force
+```
+
+Rebuild the static tool file after any server tool change:
+
+```powershell
+cd <votepulse>/mcp ; npm run build ; node scripts/dump-tools-list.mjs > <plugin>/cowork-package/crowdhum-tools.json
 ```
 
 Bump `version` in `manifest.json` on any change you distribute.
