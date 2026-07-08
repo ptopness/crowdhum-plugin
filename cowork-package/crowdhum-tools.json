@@ -1,0 +1,861 @@
+{
+  "tools": [
+    {
+      "name": "list_visualizations",
+      "title": "List visualization modes",
+      "description": "List CrowdHum's visualization modes with guidance on when to use each (bestFor, ideal choice count, example questions, anti-patterns). Call this before create_poll to choose visualization.mode.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "visualizations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "voteType": {
+                  "type": "string",
+                  "enum": [
+                    "choice",
+                    "open-text",
+                    "2d",
+                    "ranking",
+                    "qa"
+                  ]
+                },
+                "bestFor": {
+                  "type": "string"
+                },
+                "idealChoiceCount": {
+                  "type": "string"
+                },
+                "exampleQuestions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "antiPatterns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "voteType",
+                "bestFor",
+                "idealChoiceCount",
+                "exampleQuestions",
+                "antiPatterns"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "visualizations"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_poll",
+      "title": "Create a poll",
+      "description": "Create a CrowdHum poll in a NEW session + room code that voters can immediately use. Returns the room code plus the voter and presenter URLs. To add another poll to an EXISTING room instead, use add_poll_to_session. Call list_visualizations first to choose visualization.mode. Choice-based modes (column-drift, rising-bubbles, ranking) need 2-6 choices; word-cloud, grid-2x2, and qa (Q&A) need none. For qa you may optionally pass `qaSettings` { moderation: 'auto'|'pending', upvoting: 'on'|'off' } (defaults: auto + on).\n\nIMPORTANT: `title`, `choices`, and `visualization` are all TOP-LEVEL parameters — do NOT nest `choices` or `title` inside `visualization`. Example for a choice-based poll:\n{ \"title\": \"How did you get here?\", \"visualization\": { \"mode\": \"rising-bubbles\" }, \"choices\": [ { \"id\": 1, \"label\": \"Bike\" }, { \"id\": 2, \"label\": \"Walked\" } ] }\nExample for word-cloud (no choices):\n{ \"title\": \"One word for this team\", \"visualization\": { \"mode\": \"word-cloud\" } }\n\nDo NOT pass a room code here — create_poll ALWAYS makes a new room. To add a poll to an EXISTING room, use add_poll_to_session instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Top-level. The poll question shown to voters."
+          },
+          "visualization": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "column-drift",
+                  "word-cloud",
+                  "rising-bubbles",
+                  "grid-2x2",
+                  "ranking",
+                  "qa"
+                ],
+                "description": "Visualization mode. See list_visualizations for guidance on each."
+              },
+              "settings": {
+                "type": "object",
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "additionalProperties": false,
+            "description": "How votes are visualized. Contains ONLY { mode, settings }. Do NOT put choices or title here — they are top-level parameters."
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "label": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "TOP-LEVEL array (a sibling of `title` and `visualization`, NOT nested inside `visualization`). 2-6 objects { id, label } for choice-based modes (id is a 1-based integer). Omit for word-cloud and grid-2x2."
+          },
+          "axisLabels": {
+            "type": "object",
+            "properties": {
+              "xPos": {
+                "type": "string",
+                "description": "Right edge label (high X)."
+              },
+              "xNeg": {
+                "type": "string",
+                "description": "Left edge label (low X)."
+              },
+              "yPos": {
+                "type": "string",
+                "description": "Top edge label (high Y)."
+              },
+              "yNeg": {
+                "type": "string",
+                "description": "Bottom edge label (low Y)."
+              }
+            },
+            "required": [
+              "xPos",
+              "xNeg",
+              "yPos",
+              "yNeg"
+            ],
+            "additionalProperties": false,
+            "description": "REQUIRED for grid-2x2 (ignored otherwise). The 4 corner labels of the 2D pad — voters tap to plot THEMSELVES (no choices). For \"AI Fluency (→) vs AI Readiness (↑)\": { \"xPos\": \"AI-fluent\", \"xNeg\": \"New to AI\", \"yPos\": \"AI-ready\", \"yNeg\": \"Not yet ready\" }."
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "label": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Optional choice groupings (id is 0-based) for column-drift."
+          },
+          "qaSettings": {
+            "type": "object",
+            "properties": {
+              "moderation": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "pending",
+                  "on"
+                ],
+                "description": "'auto' = questions appear instantly; 'pending'/'on' = pre-moderated."
+              },
+              "upvoting": {
+                "type": "string",
+                "enum": [
+                  "on",
+                  "off"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Q&A only (mode 'qa'). Defaults: moderation 'auto', upvoting 'on'."
+          },
+          "sessionTitle": {
+            "type": "string",
+            "description": "Optional session name; defaults to the poll title."
+          },
+          "roomCode": {
+            "type": "string",
+            "description": "NOT supported — create_poll always makes a NEW room. To add to an existing room, use add_poll_to_session with `code`."
+          },
+          "code": {
+            "type": "string",
+            "description": "NOT supported here — use add_poll_to_session with `code` to add to an existing room."
+          }
+        },
+        "required": [
+          "title",
+          "visualization"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "roomCode": {
+            "type": "string"
+          },
+          "voterUrl": {
+            "type": "string"
+          },
+          "presenterUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomCode",
+          "voterUrl",
+          "presenterUrl"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "add_poll_to_session",
+      "title": "Add a poll to an existing session",
+      "description": "Add another poll to an EXISTING CrowdHum session by its room code (e.g. \"add a sentiment poll to room XKCD\") — CrowdHum's one-QR-many-polls model. The new poll shares the same room code and links. You must own the session. Adding to a session that already has a live poll does NOT switch the screen — the presenter activates it when ready. Same poll fields as create_poll.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The 4-character room code of the existing session, e.g. XKCD."
+          },
+          "title": {
+            "type": "string",
+            "description": "Top-level. The poll question shown to voters."
+          },
+          "visualization": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "column-drift",
+                  "word-cloud",
+                  "rising-bubbles",
+                  "grid-2x2",
+                  "ranking",
+                  "qa"
+                ],
+                "description": "Visualization mode. See list_visualizations for guidance on each."
+              },
+              "settings": {
+                "type": "object",
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "additionalProperties": false,
+            "description": "How votes are visualized. Contains ONLY { mode, settings }. Do NOT put choices or title here — they are top-level parameters."
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "label": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "TOP-LEVEL array (a sibling of `title` and `visualization`, NOT nested inside `visualization`). 2-6 objects { id, label } for choice-based modes (id is a 1-based integer). Omit for word-cloud and grid-2x2."
+          },
+          "axisLabels": {
+            "type": "object",
+            "properties": {
+              "xPos": {
+                "type": "string",
+                "description": "Right edge label (high X)."
+              },
+              "xNeg": {
+                "type": "string",
+                "description": "Left edge label (low X)."
+              },
+              "yPos": {
+                "type": "string",
+                "description": "Top edge label (high Y)."
+              },
+              "yNeg": {
+                "type": "string",
+                "description": "Bottom edge label (low Y)."
+              }
+            },
+            "required": [
+              "xPos",
+              "xNeg",
+              "yPos",
+              "yNeg"
+            ],
+            "additionalProperties": false,
+            "description": "REQUIRED for grid-2x2 (ignored otherwise). The 4 corner labels of the 2D pad — voters tap to plot THEMSELVES (no choices). For \"AI Fluency (→) vs AI Readiness (↑)\": { \"xPos\": \"AI-fluent\", \"xNeg\": \"New to AI\", \"yPos\": \"AI-ready\", \"yNeg\": \"Not yet ready\" }."
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "label": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Optional choice groupings (id is 0-based) for column-drift."
+          },
+          "qaSettings": {
+            "type": "object",
+            "properties": {
+              "moderation": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "pending",
+                  "on"
+                ],
+                "description": "'auto' = questions appear instantly; 'pending'/'on' = pre-moderated."
+              },
+              "upvoting": {
+                "type": "string",
+                "enum": [
+                  "on",
+                  "off"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Q&A only (mode 'qa'). Defaults: moderation 'auto', upvoting 'on'."
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "visualization"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "roomCode": {
+            "type": "string"
+          },
+          "voterUrl": {
+            "type": "string"
+          },
+          "presenterUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomCode",
+          "voterUrl",
+          "presenterUrl"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_room_links",
+      "title": "Get room links",
+      "description": "Return the voter and presenter URLs (and QR target) for an existing room code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The 4-character room code."
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "roomCode": {
+            "type": "string"
+          },
+          "voterUrl": {
+            "type": "string"
+          },
+          "presenterUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomCode",
+          "voterUrl",
+          "presenterUrl"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_my_sessions",
+      "title": "List my sessions",
+      "description": "List the CrowdHum sessions (events) you own, newest first — room code, title, whether it's currently live, poll count, and recap status. Use this to find a session by name (e.g. 'my Copenhagen session') and get its room code for add_poll_to_session, get_session, or get_session_recap.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sessions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "roomCode": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "live": {
+                  "type": "boolean"
+                },
+                "pollCount": {
+                  "type": "number"
+                },
+                "recapStatus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "roomCode",
+                "title",
+                "live",
+                "pollCount",
+                "recapStatus"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "sessions"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_my_polls",
+      "title": "List my polls",
+      "description": "List the polls you own, newest first — with visualization mode, room code, and title.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "polls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "roomCode": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "mode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "roomCode",
+                "title",
+                "mode"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "polls"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_session",
+      "title": "Get a session's details",
+      "description": "Show a session (event) and the polls in it, by room code — title, live/idle, voter/presenter links, and each poll's title, mode, and recorded vote count. Use this to see what's in a room before adding polls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The 4-character room code, e.g. XKCD."
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "roomCode": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "live": {
+            "type": "boolean"
+          },
+          "voterUrl": {
+            "type": "string"
+          },
+          "presenterUrl": {
+            "type": "string"
+          },
+          "polls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "mode": {
+                  "type": "string"
+                },
+                "voteCount": {
+                  "type": "number"
+                },
+                "active": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "title",
+                "mode",
+                "voteCount",
+                "active"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "roomCode",
+          "title",
+          "live",
+          "voterUrl",
+          "presenterUrl",
+          "polls"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_poll_results",
+      "title": "Get a poll's results",
+      "description": "Get vote results for a poll in a room (by room code). Returns the recorded vote count and a per-option tally. By default it reads the ACTIVE poll; pass `poll` (a 1-based number matching the order shown by get_session) to read a specific poll. For an ENDED run it shows the final frozen results; for a still-LIVE run it aggregates the current votes (choice totals, 2D quadrant counts, Borda ranking points, or AI-grouped word responses). For a Q&A poll it returns the question count, total upvotes, answered count, and the top questions by upvote. You must own the session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The 4-character room code, e.g. XKCD."
+          },
+          "poll": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Optional 1-based poll number (as listed by get_session). Omit to read the room's active poll."
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_session_recap",
+      "title": "Get a session's AI recap",
+      "description": "Fetch the AI-generated recap for a session (by room code), if one has been generated, with the per-poll insight summary. Fetch-only — it does not generate a recap. You must own the session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The 4-character room code, e.g. XKCD."
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "roomCode": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "generatedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "perPoll": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "insight": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "insight"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "roomCode",
+          "status",
+          "generatedAt",
+          "perPoll"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "invite_co_owner",
+      "title": "Invite a co-owner",
+      "description": "Grant co-ownership of a session (by room code) to another CrowdHum user by email, so they can co-edit and co-present it. You must OWN the session (co-owners cannot invite further co-owners). The invitee must already have a CrowdHum Pro account; they are notified by email. Idempotent — re-inviting an existing co-owner is a no-op.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The 4-character room code of the session, e.g. XKCD."
+          },
+          "inviteeEmail": {
+            "type": "string",
+            "description": "The email address of the person to add as a co-owner."
+          }
+        },
+        "required": [
+          "code",
+          "inviteeEmail"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "roomCode": {
+            "type": "string"
+          },
+          "inviteeEmail": {
+            "type": "string"
+          },
+          "alreadyGranted": {
+            "type": "boolean"
+          },
+          "notified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "roomCode",
+          "inviteeEmail",
+          "alreadyGranted",
+          "notified"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}

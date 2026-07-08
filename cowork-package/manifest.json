@@ -40,7 +40,10 @@
       "description": "Create and manage live CrowdHum polls and sessions, get room/QR links, read results, and pull session recaps.",
       "toolSource": {
         "remoteMcpServer": {
-          "mcpServerUrl": "https://mcp.crowdhum.com"
+          "mcpServerUrl": "https://mcp.crowdhum.com",
+          "mcpToolDescription": {
+            "file": "crowdhum-tools.json"
+          }
         }
       }
     }
