@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.28",
+  "version": "0.1.0",
+  "id": "f84e489b-3725-565d-b488-4669c0b11b3d",
+  "developer": {
+    "name": "CrowdHum",
+    "websiteUrl": "https://crowdhum.com",
+    "privacyUrl": "https://crowdhum.com/privacy",
+    "termsOfUseUrl": "https://crowdhum.com/terms"
+  },
+  "name": {
+    "short": "CrowdHum",
+    "full": "CrowdHum live polls for Copilot Cowork"
+  },
+  "description": {
+    "short": "Run live audience polls from Copilot: create, share a QR, and recap.",
+    "full": "CrowdHum turns Copilot Cowork into a live-polling co-host. Design polls, read a deck or your calendar and get poll suggestions, spin up a room your audience joins by scanning a QR (no app, no login for voters), read results in real time to pick the next poll, and get an AI recap afterward. Backed by the CrowdHum MCP server. Requires a CrowdHum Pro account; you sign in once via secure OAuth."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#00D4AA",
+  "agentSkills": [
+    { "folder": "./skills/run-a-live-poll" },
+    { "folder": "./skills/design-a-poll" },
+    { "folder": "./skills/icebreaker-ideas" },
+    { "folder": "./skills/polls-from-content" },
+    { "folder": "./skills/polls-from-calendar" },
+    { "folder": "./skills/adaptive-next-poll" },
+    { "folder": "./skills/session-recap" },
+    { "folder": "./skills/find-or-reuse-a-poll" },
+    { "folder": "./skills/invite-a-coowner" }
+  ],
+  "agentConnectors": [
+    {
+      "id": "crowdhum",
+      "displayName": "CrowdHum",
+      "description": "Create and manage live CrowdHum polls and sessions, get room/QR links, read results, and pull session recaps.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://mcp.crowdhum.com"
+        }
+      }
+    }
+  ]
+}
