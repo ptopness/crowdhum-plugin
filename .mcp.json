@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "crowdhum": {
+      "type": "http",
+      "url": "https://mcp.crowdhum.com"
+    }
+  }
+}
