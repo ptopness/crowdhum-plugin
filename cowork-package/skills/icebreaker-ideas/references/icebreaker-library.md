@@ -6,7 +6,8 @@ visualization. All are work-safe and inclusive: anyone can answer without being
 put on the spot or sharing personal details.
 
 Default visualization for open prompts is `word-cloud`. Use `rising-bubbles` or
-`ranking` where the prompt offers a small fixed set of options.
+`ranking` where the prompt offers a small fixed set of options, and `grid-2x2` when
+the prompt plots people on two dimensions (it needs `axisLabels`).
 
 ## Standup / daily sync (fast, low-key)
 
@@ -20,7 +21,7 @@ Default visualization for open prompts is `word-cloud`. Use `rising-bubbles` or
 - "One word for how last sprint felt." — `word-cloud`
 - "What should we do more of?" — `word-cloud`
 - "Sprint in one emoji." — `word-cloud`
-- "How confident are we in the plan?" — `column-drift` (axis: Confident ↔ Unsure)
+- "How confident are we in the plan?" — `grid-2x2` (axisLabels: Confident / Unsure, Early / Late)
 
 ## Kickoff / project start (energizing)
 
@@ -40,7 +41,7 @@ Default visualization for open prompts is `word-cloud`. Use `rising-bubbles` or
 
 - "One word for how familiar you are with <topic>." — `word-cloud`
 - "What do you most want to learn today?" — `word-cloud`
-- "Rate your comfort with <topic>." — `column-drift` (axis: New ↔ Expert)
+- "Rate your comfort with <topic>." — `rising-bubbles` (New / Getting there / Confident / Expert)
 - "Which example should we work through first?" — `ranking`
 
 ## Offsite / team building (playful)

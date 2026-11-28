@@ -1,12 +1,21 @@
 {
   "name": "crowdhum",
+  "displayName": "CrowdHum",
   "description": "Run live audience polls from your AI assistant. Create polls and sessions, get the QR/room links to share, watch votes come in, and pull an AI recap. Backed by the CrowdHum MCP server (mcp.crowdhum.com). Requires a CrowdHum Pro account.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "CrowdHum",
     "url": "https://crowdhum.com"
   },
   "homepage": "https://crowdhum.com",
+  "repository": "https://github.com/topness-msft/crowdhum-plugin",
   "license": "MIT",
-  "keywords": ["polling", "live-polls", "audience", "presentations", "word-cloud", "crowdhum"]
+  "keywords": [
+    "polling",
+    "live-polls",
+    "audience",
+    "presentations",
+    "word-cloud",
+    "crowdhum"
+  ]
 }

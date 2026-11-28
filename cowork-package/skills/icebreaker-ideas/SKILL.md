@@ -53,7 +53,7 @@ of prompts so suggestions are consistently good, not generic.
 - **Shorter is better.** Icebreakers should take seconds, not minutes.
 - **Match energy to the meeting** — playful for a kickoff/offsite, reflective for
   a retro, focused for a training.
-- **Default reveal is manual**; the presenter reveals when ready.
+- **The presenter controls the reveal** and triggers it when ready.
 
 ## Additional resources
 

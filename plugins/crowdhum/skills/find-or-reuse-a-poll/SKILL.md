@@ -25,7 +25,7 @@ to run again with a new audience.
 - `list_my_sessions` — the user's sessions (by title/recency).
 - `list_my_polls` — the user's polls.
 - `get_session` — a session's polls and details.
-- `get_room_links` — the voter URL, QR, and presenter URL for a room.
+- `get_room_links` — the voter URL (what the QR encodes) and the presenter URL for a room.
 - `create_poll` / `add_poll_to_session` — to clone a poll's config into a new run.
 
 ## Workflow
@@ -39,16 +39,19 @@ to run again with a new audience.
 
 3. **Then do one of two things:**
    - **Reuse the same room** (resume where it lives): call `get_room_links` and
-     return the voter URL + QR and the presenter URL. Good for continuing an
+     return the voter URL and the presenter URL. Good for continuing an
      existing event.
-   - **Clone for a new audience** (fresh results): read the poll's config via
-     `get_session` and recreate it with `create_poll` (or `add_poll_to_session`
-     into a session), keeping the question, visualization mode, and choices. This
+   - **Clone for a new audience** (fresh results): `get_session` lists each
+     poll's title, mode and vote count but not its choices. For a choice poll, read the
+     option labels from `get_poll_results` (pass the 1-based `poll` number from
+     `get_session`), confirm them with the user, then recreate it with `create_poll` (or
+     `add_poll_to_session` into a session), keeping the question, mode and confirmed
+     choices. For `grid-2x2`, also confirm the four axis labels. This
      gives a **new room code** and a clean vote count. Prefer this when the user
      wants to run it again with a different group and not mix results.
-   Ask which they want if it's unclear ("same room, or a fresh copy?").
+   Ask which they want if it is unclear ("same room, or a fresh copy?").
 
-4. **Return the actionable links** (room code, voter/QR, presenter) and hand off
+4. **Return the actionable links** (room code, voter link, presenter link) and hand off
    to `run-a-live-poll` to run it.
 
 ## Guardrails

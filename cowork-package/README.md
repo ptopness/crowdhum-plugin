@@ -1,7 +1,7 @@
 # CrowdHum — Copilot Cowork package
 
 A Microsoft 365 app package (Copilot Cowork plugin) generated from the same
-skills + MCP connector as the Claude plugin one directory up. Build it whenever
+skills + MCP connector as the Claude plugin in `../plugins/crowdhum`. Build it whenever
 the skills change so the two hosts stay in sync.
 
 ## Contents
@@ -11,7 +11,7 @@ cowork-package/
 ├── manifest.json     # M365 Unified App Manifest v1.28 (9 agentSkills + 1 agentConnector)
 ├── color.png         # 192×192 icon
 ├── outline.png       # 32×32 icon  (REPLACE with a true monochrome outline before store submission)
-├── skills/           # copied from ../skills — the 9 SKILL.md workflows
+├── skills/           # copied from ../plugins/crowdhum/skills — the 9 SKILL.md workflows
 └── crowdhum-cowork.zip  # the packaged, sideloadable app
 ```
 
@@ -76,11 +76,11 @@ so no server change is expected.
 
 ## Rebuild
 
-The skills are copied from `../skills`. After changing a skill or the auth
+The skills are copied from `../plugins/crowdhum/skills`. After changing a skill or the auth
 referenceId, refresh + repackage (include the tool file):
 
 ```powershell
-Copy-Item ..\skills . -Recurse -Force
+Copy-Item ..\plugins\crowdhum\skills . -Recurse -Force
 Compress-Archive -Path manifest.json, color.png, outline.png, crowdhum-tools.json, skills -DestinationPath crowdhum-cowork.zip -Force
 ```
 

@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "crowdhum",
-      "source": "./",
+      "source": "./plugins/crowdhum",
       "description": "Run live audience polls from your AI assistant, backed by the CrowdHum MCP server. Create polls and sessions, share the QR/room link, watch votes arrive, and get an AI recap."
     }
   ]

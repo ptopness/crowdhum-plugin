@@ -31,26 +31,28 @@ they can help present, edit, or manage it. Uses the `invite_co_owner` MCP tool.
   co-owners. If the user isn't the owner of the session, the invite will be
   refused — tell them the owner has to do it.
 - **The invitee must have a CrowdHum Pro account.** Co-ownership is a Pro
-  capability for the invited person too. If the invite fails because the invitee
-  isn't Pro, explain that they need a CrowdHum Pro account first (crowdhum.com).
+  capability for the invited person too. If the invite fails, explain that the
+  invitee may need a CrowdHum Pro account first (crowdhum.com).
 
 ## Workflow
 
 1. **Identify the session.** Use the room code or title if given; otherwise
    `list_my_sessions` and confirm which one.
-2. **Get the invitee.** You need who to invite (an email or the identity the
-   CrowdHum tool expects). Ask if it's missing — don't guess an address.
+2. **Get the invitee.** You need the invitee's **email address**. Ask if it is
+   missing; never guess one.
 3. **Confirm intent.** Co-owners can edit and run the session, so confirm the
    person and the session before inviting.
-4. **Invite** with `invite_co_owner`. Report success, or relay the specific
-   reason if it's refused (not the owner / invitee not Pro / already a co-owner).
+4. **Invite** with `invite_co_owner`. Report success. If it is refused, the likely causes
+   are: you are not the session owner, or there is no CrowdHum Pro account for that email
+   (CrowdHum gives one combined message and does not say which). Inviting someone who is
+   already a co-owner succeeds with no second email.
 5. **Tell them what the co-owner can now do** — help present, edit polls, and see
    results for that session.
 
 ## Guardrails
 
-- **Never invent an email or identity** — ask for the exact invitee.
-- **Surface the requirements honestly** on failure (owner-only, invitee-Pro)
+- **Never invent an email address** — ask for the exact invitee.
+- **Surface the requirements honestly** on failure (owner-only, invitee needs Pro)
   rather than retrying blindly.
 - **Confirm before inviting** — this grants edit/run access to a real session.
 - **CrowdHum Pro required** for both the owner (the caller) and the invitee.
