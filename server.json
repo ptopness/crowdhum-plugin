@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.crowdhum/crowdhum",
+  "name": "io.github.topness-msft/crowdhum",
   "title": "CrowdHum",
   "description": "Create and run live audience polls from your AI assistant, with a scan-to-vote QR and an AI recap.",
   "websiteUrl": "https://mcp.crowdhum.com",
@@ -8,7 +8,7 @@
     "url": "https://github.com/topness-msft/crowdhum-plugin",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "1.0.0",
   "remotes": [
     {
       "type": "streamable-http",
