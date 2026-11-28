@@ -29,24 +29,23 @@ Ask your assistant in plain language:
 ```
 crowdhum-plugin/
 ├── .claude-plugin/
+│   ├── plugin.json
 │   └── marketplace.json         # makes this repo an installable marketplace
-├── plugins/crowdhum/            # the plugin itself (everything users install)
-│   ├── .claude-plugin/plugin.json
-│   ├── .mcp.json                # points at https://mcp.crowdhum.com (OAuth auto-negotiated)
-│   ├── color.png                # 192×192 icon
-│   ├── outline.png              # 32×32 icon
-│   ├── LICENSE
-│   └── skills/
-│       ├── run-a-live-poll/     # end-to-end: create → share link → run → results
-│       ├── design-a-poll/       # pick the visualization + write good choices
-│       ├── icebreaker-ideas/    # curated opener library, matched to the meeting
-│       ├── polls-from-content/  # read a deck/PDF/agenda → suggested polls
-│       ├── polls-from-calendar/ # read upcoming meetings → polls / icebreakers
-│       ├── adaptive-next-poll/  # read live results → the smart follow-up poll
-│       ├── session-recap/       # post-event synthesis + shareable recap
-│       ├── find-or-reuse-a-poll/# look up / resume / clone an existing poll
-│       └── invite-a-coowner/    # add a co-host to a session
-├── cowork-package/              # Microsoft 365 Copilot / Cowork app package (not part of the plugin)
+├── .mcp.json                    # points at https://mcp.crowdhum.com (OAuth auto-negotiated)
+├── color.png                    # 192×192 icon
+├── outline.png                  # 32×32 icon
+├── LICENSE
+├── skills/
+│   ├── run-a-live-poll/         # end-to-end: create → share link → run → results
+│   ├── design-a-poll/           # pick the visualization + write good choices
+│   ├── icebreaker-ideas/        # curated opener library, matched to the meeting
+│   ├── polls-from-content/      # read a deck/PDF/agenda → suggested polls
+│   ├── polls-from-calendar/     # read upcoming meetings → polls / icebreakers
+│   ├── adaptive-next-poll/      # read live results → the smart follow-up poll
+│   ├── session-recap/           # post-event synthesis + shareable recap
+│   ├── find-or-reuse-a-poll/    # look up / resume / clone an existing poll
+│   └── invite-a-coowner/        # add a co-host to a session
+├── docs/cowork-package/         # Microsoft 365 Copilot / Cowork app package (docs only, not part of the plugin)
 └── server.json                  # MCP registry descriptor
 ```
 
@@ -68,7 +67,7 @@ suggest 3 polls", or "given these results, what should I poll next?"
 ## Use in Microsoft 365 Copilot / Cowork
 
 The same skills + `.mcp.json` convert to an M365 app package (a ready-made one lives in
-`cowork-package/`, outside the plugin folder, see its README): run the Microsoft
+`docs/cowork-package/`, see its README): run the Microsoft
 conversion script (`Convert-ClaudePluginToMOS3.ps1`,
 https://aka.ms/copilot-cowork-plugin-conversion-script), or author a `manifest.json`
 with an `agentConnectors[]` entry pointing at `https://mcp.crowdhum.com`, then package
