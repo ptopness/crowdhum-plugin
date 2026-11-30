@@ -105,6 +105,6 @@ Skipped 4 one-on-ones and 2 focus blocks. Want me to set these up?
 ## Related skills
 
 - `design-a-poll` — visualization selection and choice writing.
-- `run-a-live-poll` — sharing the QR and running each session.
+- `run-a-live-poll` — sharing the room links and running each session.
 - `polls-from-content` — when the user has a deck/agenda file instead of relying
   on the calendar invite.

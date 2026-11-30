@@ -14,7 +14,7 @@
     "full": "CrowdHum live polls for Copilot Cowork"
   },
   "description": {
-    "short": "Run live audience polls from Copilot: create, share a QR, and recap.",
+    "short": "Run live audience polls from Copilot: create, share room links, and recap.",
     "full": "CrowdHum turns Copilot Cowork into a live-polling co-host. Design polls, read a deck or your calendar and get poll suggestions, spin up a room your audience joins by scanning a QR (no app, no login for voters), read results in real time to pick the next poll, and get an AI recap afterward. Backed by the CrowdHum MCP server. Requires a CrowdHum Pro account; you sign in once via secure OAuth."
   },
   "icons": {
@@ -37,7 +37,7 @@
     {
       "id": "crowdhum",
       "displayName": "CrowdHum",
-      "description": "Create and manage live CrowdHum polls and sessions, get room/QR links, read results, and pull session recaps.",
+      "description": "Create and manage live CrowdHum polls and sessions, get the room links, read results, and pull session recaps.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://mcp.crowdhum.com",
