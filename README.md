@@ -30,10 +30,10 @@ Ask your assistant in plain language:
 crowdhum-plugin/
 ├── .claude-plugin/
 │   ├── plugin.json
+│   ├── (listing icon image)
 │   └── marketplace.json         # makes this repo an installable marketplace
 ├── .mcp.json                    # points at https://mcp.crowdhum.com (OAuth auto-negotiated)
-├── color.png                    # 192×192 icon
-├── outline.png                  # 32×32 icon
+├── (plugin icon images)
 ├── LICENSE
 ├── skills/
 │   ├── run-a-live-poll/         # end-to-end: create → share link → run → results

@@ -9,8 +9,7 @@ the skills change so the two hosts stay in sync.
 ```
 cowork-package/
 ├── manifest.json     # M365 Unified App Manifest v1.28 (9 agentSkills + 1 agentConnector)
-├── color.png         # 192×192 icon
-├── outline.png       # 32×32 icon  (REPLACE with a true monochrome outline before store submission)
+├── (two icon images) # 192×192 color icon + 32×32 outline icon (replace the outline with a true monochrome one before store submission)
 ├── skills/           # copied from ../../skills — the 9 SKILL.md workflows
 └── crowdhum-cowork.zip  # the packaged, sideloadable app
 ```
@@ -81,7 +80,7 @@ referenceId, refresh + repackage (include the tool file):
 
 ```powershell
 Copy-Item ..\..\skills . -Recurse -Force
-Compress-Archive -Path manifest.json, color.png, outline.png, crowdhum-tools.json, skills -DestinationPath crowdhum-cowork.zip -Force
+Compress-Archive -Path manifest.json, <the two icon images>, crowdhum-tools.json, skills -DestinationPath crowdhum-cowork.zip -Force
 ```
 
 Rebuild the static tool file after any server tool change:
@@ -108,6 +107,6 @@ to publish to your tenant.
 
 - `id` is a deterministic UUIDv5 of `https://mcp.crowdhum.com/cowork-plugin`
   (`f84e489b-3725-565d-b488-4669c0b11b3d`) so rebuilds keep the same app identity.
-- `manifest.json`, `color.png`, `outline.png` sit at the **zip root** (required).
-- Before public store submission: replace `outline.png` with a real single-color
+- `manifest.json` and the two icon images sit at the **zip root** (required).
+- Before public store submission: replace the outline icon with a real single-color
   outline icon (the current one is a downscale of the color logo).
