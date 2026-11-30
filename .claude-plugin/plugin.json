@@ -8,6 +8,7 @@
     "url": "https://crowdhum.com"
   },
   "homepage": "https://crowdhum.com",
+  "privacyPolicyUrl": "https://crowdhum.com/privacy",
   "repository": "https://github.com/topness-msft/crowdhum-plugin",
   "license": "MIT",
   "keywords": [
@@ -17,5 +18,6 @@
     "presentations",
     "word-cloud",
     "crowdhum"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }
