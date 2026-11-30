@@ -87,6 +87,6 @@ continues in one room.
 
 ## Related skills
 
-- `run-a-live-poll` — running the poll and sharing the QR.
+- `run-a-live-poll` — running the poll and sharing the room links.
 - `design-a-poll` — visualization selection for the follow-up.
 - `session-recap` — the post-event synthesis once the session is done.

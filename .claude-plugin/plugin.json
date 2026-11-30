@@ -1,7 +1,7 @@
 {
   "name": "crowdhum",
   "displayName": "CrowdHum",
-  "description": "Run live audience polls from your AI assistant. Create polls and sessions, get the QR/room links to share, watch votes come in, and pull an AI recap. Backed by the CrowdHum MCP server (mcp.crowdhum.com). Requires a CrowdHum Pro account.",
+  "description": "Run live audience polls from your AI assistant. Create polls and sessions, get the shareable room links, watch votes come in, and pull an AI recap. Backed by the CrowdHum MCP server (mcp.crowdhum.com). Requires a CrowdHum Pro account.",
   "version": "0.2.0",
   "author": {
     "name": "CrowdHum",

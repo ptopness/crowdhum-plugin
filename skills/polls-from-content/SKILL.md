@@ -71,7 +71,7 @@ skill designs the polls → CrowdHum MCP creates them.**
    `add_poll_to_session` (so the whole meeting is one room the presenter can run
    in order). Do not create each as a separate disconnected event.
 
-5. **Hand off to run-a-live-poll** for the QR/room links and running them. Report
+5. **Hand off to run-a-live-poll** for the room links and running them. Report
    the room code and the presenter link.
 
 ## Output format (the proposal)
@@ -110,5 +110,5 @@ Want me to create these as one session, or tweak any first?
 ## Related skills
 
 - `design-a-poll` — the full visualization-selection and choice-writing guide.
-- `run-a-live-poll` — sharing the QR and running the session.
+- `run-a-live-poll` — sharing the room links and running the session.
 - `session-recap` — the AI recap after the meeting.

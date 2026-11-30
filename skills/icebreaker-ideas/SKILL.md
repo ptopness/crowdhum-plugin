@@ -42,7 +42,7 @@ of prompts so suggestions are consistently good, not generic.
    a few fun options) or `ranking`. Keep it a 2-tap experience for the room.
 
 4. **On confirmation, create it** with `create_poll` (or `add_poll_to_session`
-   to prepend it to an event). Hand off to `run-a-live-poll` for the QR and
+   to prepend it to an event). Hand off to `run-a-live-poll` for the room links and
    running it.
 
 ## Guidelines

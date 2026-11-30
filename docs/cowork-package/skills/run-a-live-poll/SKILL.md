@@ -5,7 +5,7 @@ description: |
   Use when the user asks to "run a poll", "start a live poll", "poll the room",
   "get audience feedback", "set up a poll for my talk/meeting", "spin up a word
   cloud", or wants a QR code the audience can scan to vote. Guides creating the
-  poll, sharing the room link/QR, controlling the reveal, and reading results.
+  poll, sharing the room links, controlling the reveal, and reading results.
 license: MIT
 metadata:
   author: CrowdHum
@@ -16,8 +16,8 @@ metadata:
 
 ## What this skill does
 
-Takes the user from "I want to poll my audience" to a running poll with a
-shareable QR, live votes, and results, using the CrowdHum MCP tools. CrowdHum
+Takes the user from "I want to poll my audience" to a running poll with
+shareable room links, live votes, and results, using the CrowdHum MCP tools. CrowdHum
 shows each vote as a glowing animated sphere on the presenter's screen; the
 audience just scans a QR and taps a choice on their phone. No app, no login for
 voters.

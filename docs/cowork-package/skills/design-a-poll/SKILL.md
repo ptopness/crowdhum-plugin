@@ -106,5 +106,5 @@ never say a poll reveals itself.
 
 ## Related skills
 
-- `run-a-live-poll` — sharing the QR, running the poll, reading results.
+- `run-a-live-poll` — sharing the room links, running the poll, reading results.
 - `session-recap` — the post-event AI recap.
