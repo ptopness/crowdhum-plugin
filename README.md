@@ -46,7 +46,7 @@ crowdhum-plugin/
 │   ├── find-or-reuse-a-poll/    # look up / resume / clone an existing poll
 │   └── invite-a-coowner/        # add a co-host to a session
 ├── docs/cowork-package/         # Microsoft 365 Copilot / Cowork app package (docs only, not part of the plugin)
-└── server.json                  # MCP registry descriptor
+└── server.json                  # MCP registry descriptor (com.crowdhum/crowdhum, the only one)
 ```
 
 Several skills **compose with the host agent's own tools** (reading a PowerPoint,
