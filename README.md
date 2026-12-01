@@ -57,7 +57,7 @@ ask for pasted content when a capability isn't available).
 ## Install (Claude)
 
 ```
-/plugin marketplace add topness-msft/crowdhum-plugin
+/plugin marketplace add ptopness/crowdhum-plugin
 /plugin install crowdhum@crowdhum-plugin
 ```
 
@@ -102,7 +102,7 @@ Full policy: https://crowdhum.com/privacy
 
 - Help and bug reports: https://crowdhum.com/support or hello@crowdhum.com
 - Setup guide for every client: https://mcp.crowdhum.com
-- Plugin issues: https://github.com/topness-msft/crowdhum-plugin/issues
+- Plugin issues: https://github.com/ptopness/crowdhum-plugin/issues
 - Website: https://crowdhum.com
 
 ## License

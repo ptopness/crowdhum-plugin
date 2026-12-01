@@ -9,7 +9,7 @@
   },
   "homepage": "https://crowdhum.com",
   "privacyPolicyUrl": "https://crowdhum.com/privacy",
-  "repository": "https://github.com/topness-msft/crowdhum-plugin",
+  "repository": "https://github.com/ptopness/crowdhum-plugin",
   "license": "MIT",
   "keywords": [
     "polling",
