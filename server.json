@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.ptopness/crowdhum",
+  "name": "com.crowdhum/crowdhum",
   "title": "CrowdHum",
   "description": "Create and run live audience polls from your AI assistant, with a scan-to-vote QR and an AI recap.",
   "websiteUrl": "https://mcp.crowdhum.com",
